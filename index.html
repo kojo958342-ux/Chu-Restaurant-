@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>츄 레스토랑 · Chu Restaurant | 예약·배달 및 관리자 · Delivery & Admin</title>
+  <style>
+    :root {
+      --primary: #f97316;
+      --primary-dark: #ea580c;
+      --accent: #fb923c;
+      --bg: #ffffff;
+      --card: #ffffff;
+      --text: #2c2c2c;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --shadow: 0 4px 14px rgba(0,0,0,0.06);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 32px;
+    }
+    a { color: inherit; text-decoration: none; }
+    /* Top Hotline Bar */
+    .hotline-bar {
+      background: #ea580c;
+      color: #fff;
+      text-align: center;
+      padding: 8px 16px;
+      font-size: 0.9rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .hotline-bar a {
+      color: #ffffff; text-decoration: underline;
+      font-weight: 700;
+      margin-left: 6px;
+    }
+    /* Header / Hero */
+    header {
+      background: linear-gradient(135deg, #ea580c 0%, #fb923c 100%);
+      color: #fff;
+      padding: 36px 20px 28px;
+      text-align: center;
+    }
+    header h1 {
+      font-size: 2.2rem;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+    }
+    header p.subtitle {
+      font-size: 1rem;
+      opacity: 0.92;
+      margin-bottom: 14px;
+    }
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .badge {
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.28);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: none;
+      cursor: pointer;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      transition: transform 0.1s, opacity 0.2s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-whatsapp { background: #25d366; color: #fff; }
+    .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
+    .btn-dark { background: #ffffff; color: #ea580c; border: 2px solid #f97316; }
+    .btn-sm { padding: 6px 10px; font-size: 0.82rem; }
+
+    /* Container & Controls */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px 16px;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+    .search-box {
+      flex: 1;
+      min-width: 220px;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      background: #fff;
+    }
+    .categories {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .cat-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .cat-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Notice Banner */
+    .info-banner {
+      background: #fff7ed;
+      border: 1px solid #fdba74;
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.92rem;
+    }
+    .info-banner strong { color: var(--primary); }
+
+    /* Menu Grid */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid #fed7aa;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+    }
+    .card-img {
+      width: 100%;
+      height: 165px;
+      object-fit: cover;
+      background: #fff7ed;
+      display: block;
+    }
+    .card-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .card-num {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: #fff7ed;
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+    .card-price {
+      font-weight: 800;
+      color: #111827;
+      font-size: 0.95rem;
+      white-space: nowrap;
+    }
+    .card-title-ko {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+    .card-title-en {
+      font-size: 0.85rem;
+      color: var(--primary);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .card-desc {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+      flex: 1;
+    }
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    /* Cart Floating Button */
+    .floating-bar {
+      position: fixed;
+      bottom: 16px;
+      right: 16px;
+      left: 16px;
+      max-width: 560px;
+      margin: 0 auto;
+      display: flex;
+      gap: 10px;
+      z-index: 90;
+    }
+    .floating-bar .btn {
+      flex: 1;
+      justify-content: center;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.18);
+      padding: 13px 16px;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff;
+      border-radius: 14px;
+      width: 100%;
+      max-width: 680px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 20px;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.22);
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .close-btn {
+      background: none;
+      border: none;
+      font-size: 1.4rem;
+      cursor: pointer;
+      color: var(--muted);
+    }
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      gap: 10px;
+    }
+    .form-group { margin-bottom: 12px; }
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.92rem;
+    }
+    .admin-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+      margin-top: 12px;
+    }
+    .admin-table th, .admin-table td {
+      border: 1px solid var(--border);
+      padding: 8px;
+      text-align: left;
+    }
+    .admin-table th { background: #fff7ed; }
+    footer {
+      text-align: center;
+      padding: 24px 16px;
+      margin-top: 32px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .hotline-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .hotline-info {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.88rem;
+    }
+    .hotline-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .top-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      white-space: nowrap;
+      text-decoration: none !important;
+    }
+    .top-call {
+      background: #ffffff;
+      color: #ea580c !important;
+    }
+    .top-cart {
+      background: #c2410c;
+      color: #ffffff;
+      border: 1px solid rgba(255,255,255,0.45);
+    }
+    /* Mobile responsive refinements */
+    @media (max-width: 640px) {
+      .hotline-bar { padding: 8px 10px; }
+      .hotline-inner { flex-direction: column; align-items: stretch; gap: 6px; }
+      .hotline-info { justify-content: center; font-size: 0.8rem; }
+      .hotline-actions { display: grid; grid-template-columns: 1fr 1.2fr; gap: 6px; }
+      .top-btn { justify-content: center; padding: 9px 10px; font-size: 0.8rem; }
+      header { padding: 24px 14px 20px; }
+      header h1 { font-size: 1.65rem; }
+      header p.subtitle { font-size: 0.86rem; }
+      .hero-badges { gap: 6px; }
+      .badge { font-size: 0.78rem; padding: 5px 10px; }
+      .hero-actions { width: 100%; }
+      .hero-actions .btn { flex: 1; justify-content: center; font-size: 0.85rem; padding: 9px 12px; }
+      .container { padding: 14px 10px; }
+      .info-banner { font-size: 0.82rem; padding: 10px 12px; }
+      .categories {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 6px;
+        gap: 6px;
+      }
+      .cat-btn { flex: 0 0 auto; font-size: 0.78rem; padding: 6px 11px; }
+      .menu-grid { grid-template-columns: 1fr; gap: 12px; }
+      .card-img { height: 155px; }
+      .card-body { padding: 12px; }
+      .card-top { flex-wrap: wrap; gap: 4px; }
+      .card-actions .btn { padding: 8px 10px; font-size: 0.82rem; }
+      .modal { padding: 14px; max-height: 92vh; }
+      .admin-table { font-size: 0.76rem; }
+      .admin-table th, .admin-table td { padding: 6px 5px; }
+    }
+
+    /* Google Sites Embed & 67% Compact Scale Optimization */
+    html {
+      font-size: 11px; /* ~67% of default 16px for crisp, uniform scaling in Google Sites & mobile */
+      -webkit-text-size-adjust: 100%;
+    }
+    body {
+      max-width: 100%;
+      overflow-x: hidden;
+      padding-bottom: 20px;
+    }
+    .container {
+      max-width: 960px;
+      padding: 14px 10px;
+    }
+    .hotline-bar {
+      padding: 6px 10px;
+    }
+    .hotline-inner {
+      max-width: 960px;
+      gap: 6px;
+    }
+    .top-btn {
+      padding: 5px 10px;
+      font-size: 0.9rem;
+    }
+    header {
+      padding: 22px 14px 18px;
+    }
+    .menu-grid {
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 10px;
+    }
+    .card-img {
+      height: 112px;
+    }
+    .card-body {
+      padding: 10px;
+    }
+    .info-banner {
+      padding: 9px 12px;
+      margin-bottom: 12px;
+    }
+    .toolbar {
+      margin-bottom: 12px;
+    }
+    .search-box {
+      padding: 8px 10px;
+    }
+    .categories {
+      margin-bottom: 14px;
+      gap: 6px;
+    }
+    .cat-btn {
+      padding: 5px 10px;
+    }
+    .modal {
+      max-width: 520px;
+      padding: 14px;
+    }
+    /* Mobile & Google Sites narrow viewport optimization */
+    @media (max-width: 640px) {
+      html {
+        font-size: 10.7px; /* ~67% of 16px */
+      }
+      .hotline-bar { padding: 6px 8px; }
+      .hotline-inner { flex-direction: column; align-items: stretch; gap: 5px; }
+      .hotline-info { justify-content: center; font-size: 0.95rem; }
+      .hotline-actions { display: grid; grid-template-columns: 1fr 1.25fr; gap: 5px; }
+      .top-btn { justify-content: center; padding: 7px 8px; font-size: 0.92rem; }
+      header { padding: 18px 10px 14px; }
+      header h1 { font-size: 1.8rem; }
+      .badge { padding: 4px 8px; font-size: 0.85rem; }
+      .hero-actions .btn { padding: 7px 10px; font-size: 0.92rem; }
+      .container { padding: 10px 8px; }
+      .menu-grid {
+        grid-template-columns: repeat(2, 1fr); /* 2 compact columns on mobile like an app */
+        gap: 8px;
+      }
+      .card-img { height: 95px; }
+      .card-body { padding: 8px; }
+      .card-actions { gap: 4px; }
+      .card-actions .btn { padding: 6px 6px; font-size: 0.82rem; }
+      .modal { padding: 12px; max-height: 92vh; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="hotline-bar">
+    <div class="hotline-inner">
+      <div class="hotline-info">
+        <span>예약 · 배달 주문 / Order (Tema ~ Accra):</span>
+        <a href="tel:0550958342">📞 055 095 8342</a>
+      </div>
+      <div class="hotline-actions">
+        <a class="top-btn top-call" href="tel:0550958342">📞 전화 주문 / Call</a>
+        <button class="top-btn top-cart" onclick="openCart()">🛒 장바구니 / Cart (<span id="cartCountTop">0</span>) · <span id="cartTotalTop">0</span> GHC</button>
+      </div>
+    </div>
+  </div>
+
+  <header>
+    <h1>Chu Restaurant · 츄 레스토랑</h1>
+    <p class="subtitle">정통 한식 홈밀 · BBQ · 분식 · 전골 / Authentic Korean Home Meal · BBQ · Bunsik · Stew in Ghana</p>
+    <div class="hero-badges">
+      <span class="badge">🚚 배달 가능 지역 / Delivery Area: 가나 테마(Tema) ~ 아크라(Accra)</span>
+      <span class="badge">📞 예약·배달 / Reservations & Delivery: 055 095 8342</span>
+    </div>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="tel:0550958342">전화 주문 / Call (055 095 8342)</a>
+      <a class="btn btn-whatsapp" href="https://wa.me/233550958342" target="_blank" rel="noopener">WhatsApp 주문 / Order</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="info-banner">
+      <span><strong>배달 안내 / Delivery Info:</strong> 테마(Tema)에서 아크라(Accra) 전 지역 배달 가능 · Delivery available from Tema to Accra. 전화/WhatsApp 주문 / Call or WhatsApp!</span>
+      <span><strong>주문·예약 번호 / Order & Reservation:</strong> <a href="tel:0550958342"><strong>055 095 8342</strong></a></span>
+    </div>
+
+    <div class="toolbar">
+      <input type="text" id="searchInput" class="search-box" placeholder="메뉴 검색 / Search Menu (한글/English)... 예: 비빔밥 / Bibimbap, 삼겹살 / Samgyupsal" oninput="renderMenu()" />
+    </div>
+
+    <div class="categories" id="categoryBar"></div>
+
+    <div class="menu-grid" id="menuGrid"></div>
+  </main>
+
+  <footer>
+    <p><strong>Chu Restaurant (츄 레스토랑)</strong> · Ghana Tema ~ Accra Delivery</p>
+    <p>예약 및 배달 주문 / Reservations & Delivery: <a href="tel:0550958342"><strong>055 095 8342</strong></a> | <a href="https://wa.me/233550958342" target="_blank" rel="noopener">WhatsApp 주문 / Order</a></p>
+    <p style="margin-top:6px;font-size:0.8rem;">* 원산지 안내 / Origin Info: 고기류(수입산 / Imported Meat) · 전복·김치·소대창·돼지막창(한국산 / Korea) · 낙지·바지락·새우·치킨(수입산 / Imported) · 고등어(노르웨이산 / Norway) · 탕수육(현지산 / Local)</p>
+    <div style="margin-top:16px;">
+      <button class="btn btn-outline btn-sm" onclick="openAdmin()" style="opacity:0.75;">🔒 관리자 모드 / Admin Mode</button>
+    </div>
+  </footer>
+
+
+
+  <!-- Cart Modal -->
+  <div class="modal-backdrop" id="cartModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>장바구니 및 배달 주문 / Cart & Delivery Order</h3>
+        <button class="close-btn" onclick="closeCart()">&times;</button>
+      </div>
+      <div id="cartItems"></div>
+      <div style="margin:12px 0;font-size:1.05rem;font-weight:800;text-align:right;">
+        합계 (Total): <span id="cartTotal">0</span> GHC
+      </div>
+      <div class="form-group">
+        <label>배달 지역 (Delivery Area: Tema ~ Accra)</label>
+        <input type="text" id="orderArea" placeholder="예: Tema Community 11 / East Legon, Accra" />
+      </div>
+      <div class="form-group">
+        <label>연락처 / Phone Number</label>
+        <input type="text" id="orderPhone" placeholder="고객 연락처 입력" />
+      </div>
+      <div class="form-group">
+        <label>요청사항 / Special Notes</label>
+        <textarea id="orderNotes" rows="2" placeholder="맵기 조절, 수저 요청 등"></textarea>
+      </div>
+      <p style="font-size:0.86rem;color:#ea580c;margin-bottom:12px;font-weight:600;">
+        전화 예약·배달 주문 / Call for Reservations & Delivery: <a href="tel:0550958342">055 095 8342</a>
+      </p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button class="btn btn-whatsapp" style="flex:1;" onclick="sendWhatsAppOrder()">WhatsApp 주문 보내기 / Send Order</button>
+        <a class="btn btn-primary" href="tel:0550958342">전화 걸기 / Call</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Login Modal -->
+  <div class="modal-backdrop" id="adminLoginModal" onclick="if(event.target===this)closeAdminLogin()">
+    <div class="modal" style="max-width:380px;">
+      <div class="modal-header">
+        <h3>관리자 로그인 / Admin Login</h3>
+        <button class="close-btn" type="button" onclick="closeAdminLogin()">&times;</button>
+      </div>
+      <form onsubmit="submitAdminLogin(event)">
+        <div class="form-group">
+          <label for="adminLoginInput">비밀번호 / Password</label>
+          <input type="password" id="adminLoginInput" required autocomplete="current-password" placeholder="비밀번호 입력" />
+        </div>
+        <p id="adminLoginError" style="color:#dc2626;font-size:0.86rem;margin-bottom:10px;min-height:1.2em;"></p>
+        <div style="display:flex;gap:8px;justify-content:flex-end;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="closeAdminLogin()">취소 / Cancel</button>
+          <button type="submit" class="btn btn-primary btn-sm">확인 / Unlock</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Admin Modal -->
+  <div class="modal-backdrop" id="adminModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>관리자 모드 / Admin Mode (localStorage 저장 · Saved)</h3>
+        <button class="close-btn" onclick="closeAdmin()">&times;</button>
+      </div>
+      <p style="font-size:0.84rem;color:var(--muted);margin-bottom:12px;">
+        메뉴 이름, 가격, 설명, 사진(URL 또는 파일 업로드)을 추가/수정/삭제하면 브라우저에 자동 저장됩니다. / Add, edit, or delete menu names, prices, descriptions, and photos (URL or upload); auto-saved in browser.
+      </p>
+      <form id="adminForm" onsubmit="saveMenuItem(event)" style="background:#f9fafb;padding:12px;border-radius:10px;margin-bottom:14px;">
+        <input type="hidden" id="editId" />
+        <div class="form-group">
+          <label>카테고리 (Category)</label>
+          <select id="adminCat">
+            <option value="Home Meal & Soup">Home Meal & Soup (집밥·국)</option>
+            <option value="Soup & BBQ Meat">Soup & BBQ Meat (찌개·구이)</option>
+            <option value="Meat & Noodle">Meat & Noodle (고기·면류)</option>
+            <option value="Noodle & Pancake">Noodle & Pancake (면·전·중식)</option>
+            <option value="Korean Bunsik">Korean Bunsik (분식·튀김)</option>
+            <option value="Stew">Stew (전골·탕)</option>
+            <option value="Munchies">Munchies (안주류)</option>
+            <option value="Snack & Chicken">Snack & Chicken (치킨·스낵·음료)</option>
+          </select>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div class="form-group">
+            <label>한글 메뉴명 / Korean Name</label>
+            <input type="text" id="adminKo" required />
+          </div>
+          <div class="form-group">
+            <label>영문 메뉴명 / English Name</label>
+            <input type="text" id="adminEn" required />
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div class="form-group">
+            <label>가격 / Price (GHC number, 0 = Market Price / 싯가)</label>
+            <input type="number" id="adminPrice" required min="0" />
+          </div>
+          <div class="form-group">
+            <label>가격 표기 / Price Label (Optional, e.g. 500/1000 GHC)</label>
+            <input type="text" id="adminPriceLabel" placeholder="비우면 GHC 자동 표기 / Auto GHC if blank" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>설명 / Description (한·영 병기 권장)</label>
+          <input type="text" id="adminDesc" />
+        </div>
+        <div class="form-group">
+          <label>사진 URL / Photo URL (Optional)</label>
+          <input type="text" id="adminImgUrl" placeholder="https://..." />
+        </div>
+        <div class="form-group">
+          <label>또는 사진 파일 업로드 / Or Upload Photo (Auto-saved)</label>
+          <input type="file" id="adminImgFile" accept="image/*" />
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button type="submit" class="btn btn-primary">저장하기 / Save</button>
+          <button type="button" class="btn btn-outline" onclick="resetAdminForm()">초기화 / Reset</button>
+          <button type="button" class="btn btn-outline" onclick="resetDefaultMenu()">기본 90개 복구 / Restore Defaults</button>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px dashed #d1d5db;">
+          <button type="button" class="btn btn-primary btn-sm" style="background:#16a34a;" onclick="downloadUpdatedHtml()">💾 수정된 HTML 다운로드 / Download HTML</button>
+          <button type="button" class="btn btn-dark btn-sm" onclick="copyUpdatedHtml()">📋 전체 코드 복사 / Copy Full Code</button>
+          <span id="exportStatus" style="font-size:0.82rem;color:#15803d;font-weight:700;align-self:center;"></span>
+        </div>
+        <p style="font-size:0.78rem;color:#6b7280;margin-top:6px;">
+          * 구글 사이트에 영구 반영하려면 메뉴 수정 후 <strong>[전체 코드 복사]</strong>를 눌러 <strong>삽입 → 코드 삽입</strong>에 다시 붙여넣거나, <strong>[HTML 다운로드]</strong> 파일로 교체하세요.
+        </p>
+      </form>
+
+      <div style="max-height:280px;overflow:auto;">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>메뉴명 / Name (KO / EN)</th>
+              <th>가격 / Price</th>
+              <th>관리 / Actions</th>
+            </tr>
+          </thead>
+          <tbody id="adminTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'chu_restaurant_menu_v1';
+    const DEFAULT_IMG = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
+      `<svg xmlns='http://www.w3.org/2000/svg' width='400' height='260' viewBox='0 0 400 260'>
+        <rect width='400' height='260' fill='#fff7ed'/>
+        <text x='50%' y='46%' dominant-baseline='middle' text-anchor='middle' font-size='28' fill='#ea580c' font-family='sans-serif' font-weight='bold'>Chu Restaurant</text>
+        <text x='50%' y='58%' dominant-baseline='middle' text-anchor='middle' font-size='15' fill='#6b7280' font-family='sans-serif'>055 095 8342</text>
+      </svg>`
+    );
+
+    const DEFAULT_MENU = [
+      // 1-9 Home Meal & Soup
+      {id:1, cat:'Home Meal & Soup', ko:'집밥 (제육/불고기 택1)', en:'JIBBAP', price:230, priceLabel:'', desc:'Korean style home meal with various side dishes', img:''},
+      {id:2, cat:'Home Meal & Soup', ko:'스페셜 집밥 (2인이상)', en:'SPECIAL JIBBAP', price:300, priceLabel:'', desc:'Korean special home meal for 2+', img:''},
+      {id:3, cat:'Home Meal & Soup', ko:'바지락 칼국수', en:'KALGUKSU', price:200, priceLabel:'', desc:'Clams noodle soup', img:''},
+      {id:4, cat:'Home Meal & Soup', ko:'낙지김치죽/전복죽', en:'JUCK', price:300, priceLabel:'', desc:'Boiled octopus, kimchi with rice soup / abalone porridge', img:''},
+      {id:5, cat:'Home Meal & Soup', ko:'돌솥비빔밥', en:'DOLSOT BIBIMBAP', price:200, priceLabel:'', desc:'Rice, beef, various vegetables, spicy sauce', img:''},
+      {id:6, cat:'Home Meal & Soup', ko:'김치볶음밥', en:'KIMCHI BAP', price:200, priceLabel:'', desc:'Fried kimchi with rice', img:''},
+      {id:7, cat:'Home Meal & Soup', ko:'장어덮밥', en:'EEL BAB', price:250, priceLabel:'', desc:'Teriyaki sauced eel with rice, miso soup, ginger & garlic pickles', img:''},
+      {id:8, cat:'Home Meal & Soup', ko:'얼큰순대국', en:'SPICY KOREAN SAUSAGE SOUP', price:200, priceLabel:'', desc:'Spicy Korean sausage soup with pork meat', img:''},
+      {id:9, cat:'Home Meal & Soup', ko:'만두국', en:'MANDOO SOUP', price:200, priceLabel:'', desc:'Mandoo and fish cake soup', img:''},
+      // 10-18 Soup & BBQ Meat
+      {id:10, cat:'Soup & BBQ Meat', ko:'해물순두부', en:'SOONDUBU', price:200, priceLabel:'', desc:'Spicy seafood soft tofu soup', img:''},
+      {id:11, cat:'Soup & BBQ Meat', ko:'소고기된장찌개', en:'DOENJANGJJIGAE', price:200, priceLabel:'', desc:'Soybean paste soup with beef meat', img:''},
+      {id:12, cat:'Soup & BBQ Meat', ko:'돼지김치찌개', en:'KIMCHIJJIGAE', price:200, priceLabel:'', desc:'Kimchi soup with pork', img:''},
+      {id:13, cat:'Soup & BBQ Meat', ko:'삼겹살', en:'SAMGYUPSAL', price:250, priceLabel:'', desc:'BBQ pork belly (수입산)', img:''},
+      {id:14, cat:'Soup & BBQ Meat', ko:'양념숯불돼지', en:'YANGNYUM SAMGYUP', price:250, priceLabel:'', desc:'BBQ soy sauced pork (수입산)', img:''},
+      {id:15, cat:'Soup & BBQ Meat', ko:'꽃등심/안심', en:'RIB EYE / FILET MIGNON', price:300, priceLabel:'', desc:'Steak choice (수입산)', img:''},
+      {id:16, cat:'Soup & BBQ Meat', ko:'차돌박이', en:'CHADOLBAKI', price:300, priceLabel:'', desc:'Beef brisket (수입산)', img:''},
+      {id:17, cat:'Soup & BBQ Meat', ko:'소양념숯불구이', en:'SOY SAUCED RIBEYE STEAK', price:300, priceLabel:'', desc:'Soy sauced ribeye steak (수입산)', img:''},
+      {id:18, cat:'Soup & BBQ Meat', ko:'토마호크 스테이크', en:'BEEF TOMAHAWK STEAK', price:0, priceLabel:'싯가', desc:'Beef tomahawk steak (수입산)', img:''},
+      // 19-27 Meat & Noodle
+      {id:19, cat:'Meat & Noodle', ko:'양갈비', en:'LAMB RACK FRENCH CUT', price:500, priceLabel:'500 / 1000 GHC', desc:'5 ribs / 10 ribs', img:''},
+      {id:20, cat:'Meat & Noodle', ko:'소 대창구이', en:'COW INTESTINES', price:300, priceLabel:'', desc:'Grilled cow intestines (한국산)', img:''},
+      {id:21, cat:'Meat & Noodle', ko:'소불고기', en:'BEEF BULGOGI', price:300, priceLabel:'', desc:'Stir-fried soy sauced beef (수입산)', img:''},
+      {id:22, cat:'Meat & Noodle', ko:'제육볶음', en:'JAEYUKBOKEUM', price:250, priceLabel:'', desc:'Spicy stir-fried pork (수입산)', img:''},
+      {id:23, cat:'Meat & Noodle', ko:'돼지보쌈(수육,족발)', en:'BOSSAM', price:500, priceLabel:'', desc:'Boiled pork meat only or mixed with sauced pork feet', img:''},
+      {id:24, cat:'Meat & Noodle', ko:'족발/불족발', en:'JOKBAL/BULJOKBAL', price:500, priceLabel:'', desc:'Boiled and sauced or spicy pork feet', img:''},
+      {id:25, cat:'Meat & Noodle', ko:'잔치국수', en:'JANCHIKUKSU', price:150, priceLabel:'', desc:'Anchovy soup noodle', img:''},
+      {id:26, cat:'Meat & Noodle', ko:'비빔국수', en:'BIBIMKUKSU', price:180, priceLabel:'', desc:'Spicy mixed noodle', img:''},
+      {id:27, cat:'Meat & Noodle', ko:'콩국수', en:'BEAN KUKSU', price:150, priceLabel:'', desc:'Cold bean soup noodle', img:''},
+      // 28-36 Noodle & Pancake
+      {id:28, cat:'Noodle & Pancake', ko:'메밀국수', en:'MAEMILKUKSU', price:200, priceLabel:'', desc:'Buckwheat noodle with cold soy soup', img:''},
+      {id:29, cat:'Noodle & Pancake', ko:'잡채', en:'JAPCHAE', price:200, priceLabel:'', desc:'Fried sweet potato noodle with beef and vegetables', img:''},
+      {id:30, cat:'Noodle & Pancake', ko:'물냉면', en:'COLD NOODLE', price:150, priceLabel:'', desc:'Cold beef soup noodle', img:''},
+      {id:31, cat:'Noodle & Pancake', ko:'비빔냉면', en:'BIBIM COLD NOODLE', price:180, priceLabel:'', desc:'Spicy beef cold noodle', img:''},
+      {id:32, cat:'Noodle & Pancake', ko:'짜장면', en:'JJAJANGMYEON', price:180, priceLabel:'', desc:'Chinese-style noodle with black bean paste', img:''},
+      {id:33, cat:'Noodle & Pancake', ko:'짬뽕/백짬뽕', en:'JJAMBBONG', price:200, priceLabel:'', desc:'Chinese-style spicy seafood soup noodle', img:''},
+      {id:34, cat:'Noodle & Pancake', ko:'탕수육', en:'TANGSUYUK', price:200, priceLabel:'', desc:'Fried pork with sweet & sour sauce', img:''},
+      {id:35, cat:'Noodle & Pancake', ko:'해물파전', en:'SEAFOOD PANCAKE', price:200, priceLabel:'', desc:'Panfried seafood and vegetables pancake', img:''},
+      {id:36, cat:'Noodle & Pancake', ko:'육전', en:'BEEF PANCAKE', price:200, priceLabel:'', desc:'Panfried beef pancake', img:''},
+      // 37-45 Korean Bunsik
+      {id:37, cat:'Korean Bunsik', ko:'김밥', en:'KIMBAP', price:100, priceLabel:'', desc:'Fried vegetables, egg and seaweed rice roll', img:''},
+      {id:38, cat:'Korean Bunsik', ko:'불고기김밥/참치김밥', en:'BULGOGI/TUNA KIMBAP', price:130, priceLabel:'', desc:'Bulgogi or tuna with seaweed rice roll', img:''},
+      {id:39, cat:'Korean Bunsik', ko:'라면', en:'RAMYEON', price:80, priceLabel:'', desc:'Korean spicy noodle (+떡/오뎅 20, 만두 30, 해물 40)', img:''},
+      {id:40, cat:'Korean Bunsik', ko:'떡볶이', en:'TTEOKBOKKI', price:150, priceLabel:'', desc:'Spicy rice cake and fish cake', img:''},
+      {id:41, cat:'Korean Bunsik', ko:'순대', en:'SOONDAI', price:200, priceLabel:'', desc:'Korean traditional sausage', img:''},
+      {id:42, cat:'Korean Bunsik', ko:'군만두', en:'FRIED MANDOO', price:100, priceLabel:'', desc:'Fried dumpling', img:''},
+      {id:43, cat:'Korean Bunsik', ko:'새우튀김', en:'FRIED PRAWNS', price:200, priceLabel:'', desc:'Crispy fried prawns', img:''},
+      {id:44, cat:'Korean Bunsik', ko:'깐쇼새우', en:'GGANSHO', price:200, priceLabel:'', desc:'Sweet chilli sauced fried prawns', img:''},
+      {id:45, cat:'Korean Bunsik', ko:'전복버터구이', en:'FRIED ABALONE WITH BUTTER', price:300, priceLabel:'', desc:'Butter grilled abalone', img:''},
+      // 46-54 Stew
+      {id:46, cat:'Stew', ko:'연포탕', en:'OCTOPUS SOUP', price:600, priceLabel:'', desc:'Clear octopus soup (낙지추가 마리당 100 GHC)', img:''},
+      {id:47, cat:'Stew', ko:'감자탕', en:'SPICY PORK BACKBONE SOUP', price:600, priceLabel:'', desc:'Spicy pork backbone stew', img:''},
+      {id:48, cat:'Stew', ko:'부대찌개', en:'BUDAEJJIGAE', price:600, priceLabel:'', desc:'Mixed sausages, pork, tofu and beans spicy soup', img:''},
+      {id:49, cat:'Stew', ko:'해물탕', en:'MIXED SEAFOOD SOUP', price:600, priceLabel:'', desc:'Spicy mixed seafood soup', img:''},
+      {id:50, cat:'Stew', ko:'생선매운탕', en:'FISH MAEUNTANG', price:500, priceLabel:'', desc:'Spicy fish stew', img:''},
+      {id:51, cat:'Stew', ko:'닭볶음탕', en:'DAKBOKEUMTANG', price:500, priceLabel:'', desc:'Spicy sauced chicken stew', img:''},
+      {id:52, cat:'Stew', ko:'짬뽕탕', en:'JJAMBBONGTANG', price:600, priceLabel:'', desc:'Chinese style spicy soup (octopus, prawns, crab)', img:''},
+      {id:53, cat:'Stew', ko:'낙곱새전골', en:'NAKGOPSAE', price:700, priceLabel:'', desc:'Octopus, beef intestines and prawns stew', img:''},
+      {id:54, cat:'Stew', ko:'백숙', en:'SAMGYETANG', price:600, priceLabel:'', desc:'Boiled chicken with herbal medicine and rice', img:''},
+      // 55-63 Munchies
+      {id:55, cat:'Munchies', ko:'오뎅탕', en:'FISHCAKE SOUP', price:250, priceLabel:'250 / 스페셜 350 GHC', desc:'Rice cake with fishcake soup', img:''},
+      {id:56, cat:'Munchies', ko:'낙지볶음', en:'SPICY OCTOPUS', price:600, priceLabel:'', desc:'Stir-fried spicy octopus', img:''},
+      {id:57, cat:'Munchies', ko:'매운닭발', en:'SPICY CHICKEN FEET', price:300, priceLabel:'', desc:'Spicy chicken feet', img:''},
+      {id:58, cat:'Munchies', ko:'순대볶음', en:'SUNDAE BOKKEM', price:300, priceLabel:'', desc:'Spicy stir-fried Korean sausage with vegetable', img:''},
+      {id:59, cat:'Munchies', ko:'골뱅이소면무침', en:'GOLBAENGI', price:400, priceLabel:'S 400 / B 600 GHC', desc:'Spicy boiled whelk with noodle', img:''},
+      {id:60, cat:'Munchies', ko:'두부김치', en:'TOFU KIMCHI', price:250, priceLabel:'', desc:'Steamed tofu and fried kimchi with pork', img:''},
+      {id:61, cat:'Munchies', ko:'오리훈제', en:'SMOKED DUCK', price:300, priceLabel:'', desc:'Smoked duck platter', img:''},
+      {id:62, cat:'Munchies', ko:'닭똥집 소금구이', en:'FRIED GIZZARD', price:100, priceLabel:'', desc:'Fried chicken gizzard with garlic', img:''},
+      {id:63, cat:'Munchies', ko:'계란찜', en:'STEAMED EGG', price:50, priceLabel:'', desc:'Steamed egg with chopped vegetables', img:''},
+      // 64-90 Snack & Chicken
+      {id:64, cat:'Snack & Chicken', ko:'치즈계란말이', en:'FRIED CHEESE EGG ROLL', price:120, priceLabel:'', desc:'Cheese rolled omelet', img:''},
+      {id:65, cat:'Snack & Chicken', ko:'후라이드 치킨', en:'FRIED CHICKEN', price:150, priceLabel:'', desc:'Korean fried chicken', img:''},
+      {id:66, cat:'Snack & Chicken', ko:'순살양념치킨', en:'YANGNYUM CHICKEN', price:170, priceLabel:'', desc:'Fried sweet & spicy boneless chicken', img:''},
+      {id:67, cat:'Snack & Chicken', ko:'순살갈비치킨', en:'GALBI CHICKEN', price:200, priceLabel:'', desc:'Korean traditional soy sauced chicken', img:''},
+      {id:68, cat:'Snack & Chicken', ko:'지코바치킨', en:'GCOVA CHICKEN', price:200, priceLabel:'', desc:'Charcoal-style spicy glazed chicken', img:''},
+      {id:69, cat:'Snack & Chicken', ko:'모듬 치킨', en:'MIXED FRIED CHICKEN', price:350, priceLabel:'', desc:'Fried, yangnyum & sriracha mayo chicken', img:''},
+      {id:70, cat:'Snack & Chicken', ko:'콘치즈', en:'CORN CHEESE', price:120, priceLabel:'', desc:'Sweet corn baked with cheese', img:''},
+      {id:71, cat:'Snack & Chicken', ko:'오징어튀김', en:'FRIED OCTOPUS', price:100, priceLabel:'', desc:'Crispy fried squid/octopus', img:''},
+      {id:72, cat:'Snack & Chicken', ko:'생과일주스 (오렌지/파인애플/수박)', en:'HOME MADE JUICE', price:40, priceLabel:'', desc:'Orange, pineapple, watermelon', img:''},
+      {id:73, cat:'Snack & Chicken', ko:'제육덮밥', en:'JAEYUKDEOPBAB', price:200, priceLabel:'', desc:'Spicy stir-fried pork rice', img:''},
+      {id:74, cat:'Snack & Chicken', ko:'꼬리곰탕', en:'KOREAN OXTAIL SOUP', price:250, priceLabel:'', desc:'Korean oxtail soup', img:''},
+      {id:75, cat:'Snack & Chicken', ko:'돈까스', en:'TONKATSU', price:250, priceLabel:'', desc:'Fried pork cutlet', img:''},
+      {id:76, cat:'Snack & Chicken', ko:'참치회', en:'TUNA SASHIMI', price:250, priceLabel:'', desc:'Fresh tuna sashimi', img:''},
+      {id:77, cat:'Snack & Chicken', ko:'참치회 덮밥', en:'SPICY TUNA BAB', price:300, priceLabel:'', desc:'Spicy tuna rice bowl', img:''},
+      {id:78, cat:'Snack & Chicken', ko:'참치회 물회', en:'COLD SPICY TUNA SOUP', price:300, priceLabel:'', desc:'Cold spicy tuna raw fish soup', img:''},
+      {id:79, cat:'Snack & Chicken', ko:'갑오징어 회무침', en:'SPICY CUTTLEFISH SASHIMI', price:600, priceLabel:'', desc:'Spicy cuttlefish sashimi salad', img:''},
+      {id:80, cat:'Snack & Chicken', ko:'갑오징어 숙회', en:'STEAMED CUTTLEFISH', price:500, priceLabel:'', desc:'Steamed cuttlefish', img:''},
+      {id:81, cat:'Snack & Chicken', ko:'갑오징어 물회', en:'COLD SPICY CUTTLEFISH SOUP', price:300, priceLabel:'', desc:'Cold spicy cuttlefish soup', img:''},
+      {id:82, cat:'Snack & Chicken', ko:'꼬막비빔밥', en:'COCKLE BIBIMBAB', price:250, priceLabel:'', desc:'Mixed cockle, vegetable, soy sauce with rice', img:''},
+      {id:83, cat:'Snack & Chicken', ko:'꼬막무침', en:'SEASONED COCKLE', price:300, priceLabel:'소 300 / 대 600 GHC', desc:'Seasoned cockle with vegetable and soy sauce', img:''},
+      {id:84, cat:'Snack & Chicken', ko:'간장게장', en:'GANJANG GAEJANG', price:350, priceLabel:'', desc:'Raw crab marinated in soy sauce', img:''},
+      {id:85, cat:'Snack & Chicken', ko:'양념게장', en:'YANGNYEOM GAEJANG', price:350, priceLabel:'', desc:'Raw crab marinated in spicy sauce', img:''},
+      {id:86, cat:'Snack & Chicken', ko:'계란새우볶음밥', en:'FRIED RICE', price:200, priceLabel:'', desc:'Egg, shrimp, vegetables fried rice', img:''},
+      {id:87, cat:'Snack & Chicken', ko:'고구마튀김', en:'FRIED SWEET POTATO', price:100, priceLabel:'', desc:'Crispy fried sweet potato', img:''},
+      {id:88, cat:'Snack & Chicken', ko:'스팸감자전', en:'SPAM POTATO PANCAKE', price:200, priceLabel:'', desc:'Spam & potato pancake', img:''},
+      {id:89, cat:'Snack & Chicken', ko:'김치전', en:'KIMCHI JEON', price:200, priceLabel:'', desc:'Kimchi pancake', img:''},
+      {id:90, cat:'Snack & Chicken', ko:'치킨파전', en:'CHICKEN PAJEON', price:200, priceLabel:'', desc:'Chicken green onion pancake', img:''}
+    ];
+
+    let menu = DEFAULT_MENU.map(x => ({...x}));
+    try {
+      const savedMenu = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+      if (Array.isArray(savedMenu) && savedMenu.length) menu = savedMenu;
+    } catch (err) {}
+    let currentCat = 'ALL';
+    let cart = [];
+
+    function saveMenuStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(menu));
+      } catch (err) {}
+    }
+
+    const CAT_LABELS = {
+      'ALL': '전체 / All',
+      'Home Meal & Soup': '집밥·국 / Home Meal & Soup',
+      'Soup & BBQ Meat': '찌개·구이 / Soup & BBQ Meat',
+      'Meat & Noodle': '고기·면류 / Meat & Noodle',
+      'Noodle & Pancake': '면·전·중식 / Noodle & Pancake',
+      'Korean Bunsik': '분식·튀김 / Korean Bunsik',
+      'Stew': '전골·탕 / Stew',
+      'Munchies': '안주류 / Munchies',
+      'Snack & Chicken': '치킨·스낵·음료 / Snack & Chicken'
+    };
+
+    const DESC_KO = {
+      1: '제육볶음 또는 불고기 택1 한식 백반 및 반찬',
+      2: '2인 이상 즐기는 스페셜 한식 백반',
+      3: '바지락이 들어간 칼국수',
+      4: '낙지김치죽 또는 전복죽',
+      5: '밥, 소고기, 각종 나물, 매콤한 양념장 돌솥비빔밥',
+      6: '김치를 넣고 볶은 밥',
+      7: '데리야키 소스 장어덮밥, 된장국, 생강·마늘절임',
+      8: '돼지고기가 들어간 얼큰한 순대국',
+      9: '만두와 어묵이 들어간 국',
+      10: '얼큰한 해물 순두부찌개',
+      11: '소고기가 들어간 된장찌개',
+      12: '돼지고기가 들어간 김치찌개',
+      13: '삼겹살 구이 (수입산)',
+      14: '양념 간장 소스 숯불돼지구이 (수입산)',
+      15: '꽃등심 또는 안심 스테이크 선택 (수입산)',
+      16: '얇게 썬 소고기 차돌박이 (수입산)',
+      17: '간장 양념 소고기 숯불구이 (수입산)',
+      18: '토마호크 스테이크 (수입산)',
+      19: '프렌치 랙 양갈비 (5대 / 10대)',
+      20: '소 대창구이 (한국산)',
+      21: '간장 양념 소불고기 (수입산)',
+      22: '매콤한 돼지고기 제육볶음 (수입산)',
+      23: '수육 단독 또는 족발과 함께 즐기는 보쌈',
+      24: '삶은 족발, 양념족발 또는 불족발',
+      25: '멸치육수 잔치국수',
+      26: '매콤새콤 비빔국수',
+      27: '시원한 콩국수',
+      28: '시원한 육수의 메밀국수',
+      29: '소고기와 채소를 볶은 잡채',
+      30: '시원한 소고기 육수 물냉면',
+      31: '매콤한 비빔냉면',
+      32: '춘장 소스 중식 짜장면',
+      33: '얼큰한 해물 짬뽕 또는 백짬뽕',
+      34: '달콤새콤 소스 탕수육',
+      35: '해물과 채소를 부친 해물파전',
+      36: '소고기를 부친 육전',
+      37: '채소, 계란, 김이 들어간 김밥',
+      38: '불고기 또는 참치 김밥',
+      39: '한국식 매운 라면 (+떡/오뎅 20, 만두 30, 해물 40)',
+      40: '매콤한 떡볶이와 어묵',
+      41: '한국 전통 순대',
+      42: '바삭하게 튀긴 군만두',
+      43: '새우튀김',
+      44: '달콤매콤 칠리소스 새우튀김',
+      45: '버터에 구운 전복',
+      46: '맑은 연포탕 (낙지추가 마리당 100 GHC)',
+      47: '얼큰한 돼지등뼈 감자탕',
+      48: '햄·소시지, 돼지고기, 두부, 콩이 들어간 부대찌개',
+      49: '각종 해물이 들어간 해물탕',
+      50: '얼큰한 생선매운탕',
+      51: '매콤한 양념 닭볶음탕',
+      52: '낙지·새우·꽃게 등 중식 스타일 얼큰 짬뽕탕',
+      53: '낙지, 대창, 새우가 들어간 낙곱새전골',
+      54: '한약재와 밥이 들어간 닭백숙',
+      55: '어묵과 떡이 들어간 오뎅탕',
+      56: '매콤하게 볶은 낙지볶음',
+      57: '매운 닭발',
+      58: '채소와 함께 매콤하게 볶은 순대볶음',
+      59: '골뱅이와 소면 무침',
+      60: '두부와 돼지고기 김치볶음',
+      61: '훈제 오리고기',
+      62: '마늘과 함께 구운 닭똥집 소금구이',
+      63: '다진 채소를 넣은 계란찜',
+      64: '치즈가 들어간 계란말이',
+      65: '한국식 후라이드 치킨',
+      66: '달콤매콤 순살 양념치킨',
+      67: '전통 간장소스 순살 갈비치킨',
+      68: '숯불향 매콤 양념 지코바치킨',
+      69: '후라이드, 양념, 스리라차마요 모듬 치킨',
+      70: '치즈를 올린 콘치즈',
+      71: '바삭한 오징어튀김',
+      72: '생과일주스 (오렌지, 파인애플, 수박)',
+      73: '매콤한 제육덮밥',
+      74: '진한 소고기 꼬리곰탕',
+      75: '바삭한 돈까스',
+      76: '신선한 참치회',
+      77: '참치회 덮밥',
+      78: '시원하고 매콤한 참치회 물회',
+      79: '매콤새콤 갑오징어 회무침',
+      80: '갑오징어 숙회',
+      81: '시원하고 매콤한 갑오징어 물회',
+      82: '꼬막, 채소, 간장양념 꼬막비빔밥',
+      83: '채소와 간장양념 꼬막무침',
+      84: '간장게장',
+      85: '양념게장',
+      86: '계란, 새우, 채소 볶음밥',
+      87: '고구마튀김',
+      88: '스팸과 감자전',
+      89: '김치전',
+      90: '치킨과 파가 들어간 치킨파전'
+    };
+
+    function getBilingualDesc(m) {
+      const ko = DESC_KO[m.id] || '';
+      const en = m.desc || '';
+      if (ko && en && ko !== en) return `${ko} · ${en}`;
+      return ko || en;
+    }
+
+    function renderCategories() {
+      const cats = ['ALL', ...new Set(menu.map(m => m.cat))];
+      const bar = document.getElementById('categoryBar');
+      bar.innerHTML = cats.map(c =>
+        `<button class="cat-btn ${c === currentCat ? 'active' : ''}" onclick="setCategory('${c}')">${CAT_LABELS[c] || c}</button>`
+      ).join('');
+    }
+
+    function setCategory(cat) {
+      currentCat = cat;
+  
+    function buildUpdatedHtml() {
+      const html = document.documentElement.outerHTML;
+      const menuJson = JSON.stringify(menu, null, 2);
+      // Replace the DEFAULT_MENU array inside the serialized script so changes persist permanently
+      const startMarker = 'const DEFAULT_MENU = [';
+      const endMarker = '\n    ];\n\n    let menu =';
+      const startIdx = html.indexOf(startMarker);
+      const endIdx = html.indexOf(endMarker);
+      let updated = html;
+      if (startIdx !== -1 && endIdx !== -1 && endIdx > startIdx) {
+        updated = html.slice(0, startIdx) + 'const DEFAULT_MENU = ' + menuJson + ';\n\n    let menu =' + html.slice(endIdx + endMarker.length);
+      }
+      // Ensure modals are closed in the exported snapshot
+      updated = updated.replace(/class="modal-backdrop open"/g, 'class="modal-backdrop"');
+      return '<!DOCTYPE html>\n' + updated;
+    }
+
+    function downloadUpdatedHtml() {
+      try {
+        const finalHtml = buildUpdatedHtml();
+        const blob = new Blob([finalHtml], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'index.html';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        const st = document.getElementById('exportStatus');
+        if (st) st.textContent = '✅ index.html 다운로드 완료!';
+      } catch (err) {
+        const st = document.getElementById('exportStatus');
+        if (st) st.textContent = '다운로드 실패: [전체 코드 복사]를 이용해 주세요.';
+      }
+    }
+
+    function copyUpdatedHtml() {
+      const finalHtml = buildUpdatedHtml();
+      const st = document.getElementById('exportStatus');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(finalHtml).then(() => {
+          if (st) st.textContent = '✅ 전체 코드가 복사되었습니다! 구글 사이트에 붙여넣으세요.';
+        }).catch(() => fallbackCopy(finalHtml, st));
+      } else {
+        fallbackCopy(finalHtml, st);
+      }
+    }
+
+    function fallbackCopy(text, st) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        if (st) st.textContent = '✅ 전체 코드가 복사되었습니다! 구글 사이트에 붙여넣으세요.';
+      } catch (err) {
+        if (st) st.textContent = '복사 실패: [HTML 다운로드]를 이용해 주세요.';
+      }
+      document.body.removeChild(ta);
+    }
+
+    renderCategories();
+      renderMenu();
+    }
+
+    function renderMenu() {
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const filtered = menu.filter(m => {
+        const matchCat = currentCat === 'ALL' || m.cat === currentCat;
+        const matchQ = !q || m.ko.toLowerCase().includes(q) || m.en.toLowerCase().includes(q) || (m.desc || '').toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+      const grid = document.getElementById('menuGrid');
+      grid.innerHTML = filtered.map(m => {
+        const priceText = m.priceLabel ? m.priceLabel : (m.price > 0 ? `${m.price} GHC` : '싯가 / Market');
+        const imgSrc = m.img || DEFAULT_IMG;
+        const descText = getBilingualDesc(m);
+        return `
+          <div class="card">
+            <img class="card-img" src="${imgSrc}" alt="${m.ko} / ${m.en}" onerror="this.src='${DEFAULT_IMG}'" />
+            <div class="card-body">
+              <div class="card-top">
+                <span class="card-num">#${m.id} · ${CAT_LABELS[m.cat] || m.cat}</span>
+                <span class="card-price">${priceText}</span>
+              </div>
+              <div class="card-title-ko">${m.ko}</div>
+              <div class="card-title-en">${m.en}</div>
+              <div class="card-desc">${descText}</div>
+              <div class="card-actions">
+                <button class="btn btn-primary btn-sm" style="flex:1;justify-content:center;" onclick="addToCart(${m.id})">담기 / Add +</button>
+                <a class="btn btn-outline btn-sm" href="tel:0550958342">📞 055 095 8342</a>
+              </div>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    function addToCart(id) {
+      const item = menu.find(m => m.id === id);
+      if (!item) return;
+      const existing = cart.find(c => c.id === id);
+      if (existing) existing.qty += 1;
+      else cart.push({ id: item.id, ko: item.ko, en: item.en, price: item.price || 0, qty: 1 });
+      updateCartBadge();
+    }
+
+    function updateCartBadge() {
+      const count = cart.reduce((s, c) => s + c.qty, 0);
+      const total = cart.reduce((s, c) => s + c.price * c.qty, 0);
+      const cTop = document.getElementById('cartCountTop');
+      const tTop = document.getElementById('cartTotalTop');
+      if (cTop) cTop.textContent = count;
+      if (tTop) tTop.textContent = total;
+    }
+
+    function openCart() {
+      renderCart();
+      document.getElementById('cartModal').classList.add('open');
+    }
+    function closeCart() { document.getElementById('cartModal').classList.remove('open'); }
+
+    function renderCart() {
+      const el = document.getElementById('cartItems');
+      if (!cart.length) {
+        el.innerHTML = '<p style="color:#6b7280;text-align:center;padding:16px 0;">장바구니가 비어 있습니다. / Your cart is empty.</p>';
+        document.getElementById('cartTotal').textContent = '0';
+        return;
+      }
+      el.innerHTML = cart.map(c => `
+        <div class="cart-item">
+          <div style="flex:1;">
+            <strong>${c.ko}</strong> <span style="color:#6b7280;font-size:0.82rem;">(${c.en})</span><br/>
+            <span style="font-size:0.84rem;color:#6b7280;">${c.price} GHC × ${c.qty}</span>
+          </div>
+          <div style="display:flex;gap:4px;">
+            <button class="btn btn-outline btn-sm" onclick="changeQty(${c.id}, -1)">-</button>
+            <button class="btn btn-outline btn-sm" onclick="changeQty(${c.id}, 1)">+</button>
+          </div>
+        </div>`).join('');
+      const total = cart.reduce((s, c) => s + c.price * c.qty, 0);
+      document.getElementById('cartTotal').textContent = total;
+    }
+
+    function changeQty(id, delta) {
+      const item = cart.find(c => c.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) cart = cart.filter(c => c.id !== id);
+      updateCartBadge();
+      renderCart();
+    }
+
+    function sendWhatsAppOrder() {
+      if (!cart.length) { alert('메뉴를 먼저 담아주세요. / Please add items to your cart first.'); return; }
+      const area = document.getElementById('orderArea').value.trim();
+      const phone = document.getElementById('orderPhone').value.trim();
+      const notes = document.getElementById('orderNotes').value.trim();
+      const total = cart.reduce((s, c) => s + c.price * c.qty, 0);
+      let msg = `[Chu Restaurant 주문 / Order]\n`;
+      cart.forEach(c => { msg += `- ${c.ko} (${c.en}) x${c.qty} = ${c.price * c.qty} GHC\n`; });
+      msg += `\n합계(Total): ${total} GHC\n배달지역(Area): ${area || '-'}\n연락처(Phone): ${phone || '-'}\n요청사항(Notes): ${notes || '-'}`;
+      window.open(`https://wa.me/233550958342?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    // Admin functions (Modal login - works inside Google Sites sandboxed iframes too)
+    let adminUnlocked = false;
+    function openAdmin() {
+      if (adminUnlocked) {
+        renderAdminTable();
+        document.getElementById('adminModal').classList.add('open');
+        return;
+      }
+      const errEl = document.getElementById('adminLoginError');
+      const inputEl = document.getElementById('adminLoginInput');
+      if (errEl) errEl.textContent = '';
+      if (inputEl) inputEl.value = '';
+      document.getElementById('adminLoginModal').classList.add('open');
+      setTimeout(() => { if (inputEl) inputEl.focus(); }, 50);
+    }
+    function closeAdminLogin() {
+      document.getElementById('adminLoginModal').classList.remove('open');
+    }
+    function submitAdminLogin(e) {
+      e.preventDefault();
+      const inputEl = document.getElementById('adminLoginInput');
+      const errEl = document.getElementById('adminLoginError');
+      const pw = (inputEl ? inputEl.value : '').trim();
+      if (pw === 'chuchu1234') {
+        adminUnlocked = true;
+        closeAdminLogin();
+        renderAdminTable();
+        document.getElementById('adminModal').classList.add('open');
+      } else if (errEl) {
+        errEl.textContent = '비밀번호가 일치하지 않습니다. / Incorrect password.';
+      }
+    }
+    function closeAdmin() { document.getElementById('adminModal').classList.remove('open'); }
+
+    function renderAdminTable() {
+      const tbody = document.getElementById('adminTableBody');
+      tbody.innerHTML = menu.map(m => `
+        <tr>
+          <td>${m.id}</td>
+          <td><strong>${m.ko}</strong><br/><span style="color:#6b7280;font-size:0.78rem;">${m.en}</span></td>
+          <td>${m.priceLabel || (m.price > 0 ? m.price + ' GHC' : '싯가 / Market')}</td>
+          <td style="white-space:nowrap;">
+            <button class="btn btn-outline btn-sm" onclick="editItem(${m.id})">수정 / Edit</button>
+            <button class="btn btn-outline btn-sm" style="color:#ea580c;" onclick="deleteItem(${m.id})">삭제 / Delete</button>
+          </td>
+        </tr>`).join('');
+    }
+
+    function editItem(id) {
+      const m = menu.find(x => x.id === id);
+      if (!m) return;
+      document.getElementById('editId').value = m.id;
+      document.getElementById('adminCat').value = m.cat;
+      document.getElementById('adminKo').value = m.ko;
+      document.getElementById('adminEn').value = m.en;
+      document.getElementById('adminPrice').value = m.price;
+      document.getElementById('adminPriceLabel').value = m.priceLabel || '';
+      document.getElementById('adminDesc').value = m.desc || '';
+      document.getElementById('adminImgUrl').value = m.img && m.img.startsWith('http') ? m.img : '';
+    }
+
+    function saveMenuItem(e) {
+      e.preventDefault();
+      const fileInput = document.getElementById('adminImgFile');
+      const finishSave = (imgData) => {
+        const editId = document.getElementById('editId').value;
+        const payload = {
+          id: editId ? Number(editId) : (menu.length ? Math.max(...menu.map(m => m.id)) + 1 : 1),
+          cat: document.getElementById('adminCat').value,
+          ko: document.getElementById('adminKo').value.trim(),
+          en: document.getElementById('adminEn').value.trim(),
+          price: Number(document.getElementById('adminPrice').value) || 0,
+          priceLabel: document.getElementById('adminPriceLabel').value.trim(),
+          desc: document.getElementById('adminDesc').value.trim(),
+          img: imgData
+        };
+        if (editId) {
+          const idx = menu.findIndex(x => x.id === Number(editId));
+          if (idx >= 0) {
+            if (!payload.img) payload.img = menu[idx].img || '';
+            menu[idx] = payload;
+          }
+        } else {
+          menu.push(payload);
+        }
+        saveMenuStorage();
+        renderCategories();
+        renderMenu();
+        renderAdminTable();
+        resetAdminForm();
+      };
+
+      const urlVal = document.getElementById('adminImgUrl').value.trim();
+      if (fileInput.files && fileInput.files[0]) {
+        const reader = new FileReader();
+        reader.onload = () => finishSave(reader.result);
+        reader.readAsDataURL(fileInput.files[0]);
+      } else {
+        finishSave(urlVal);
+      }
+    }
+
+    function deleteItem(id) {
+      if (!confirm('이 메뉴를 삭제하시겠습니까? / Delete this menu item?')) return;
+      menu = menu.filter(x => x.id !== id);
+      saveMenuStorage();
+      renderCategories();
+      renderMenu();
+      renderAdminTable();
+    }
+
+    function resetAdminForm() {
+      document.getElementById('adminForm').reset();
+      document.getElementById('editId').value = '';
+    }
+
+    function resetDefaultMenu() {
+      if (!confirm('모든 메뉴를 기본 90개 메뉴로 복구하시겠습니까? / Restore all 90 default menu items?')) return;
+      menu = DEFAULT_MENU.map(x => ({...x}));
+      saveMenuStorage();
+      renderCategories();
+      renderMenu();
+      renderAdminTable();
+    }
+
+    renderCategories();
+    renderMenu();
+    updateCartBadge();
+  </script>
+</body>
+</html>
